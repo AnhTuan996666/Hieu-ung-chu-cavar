@@ -156,9 +156,11 @@
         // Fade effect - chỉ mờ dần, không di chuyển
         p.targetOpacity = 0;
       } else {
-        // Disperse effect - bay tản ra
-        p.tx = p.x + (Math.random() - 0.5) * 100;
-        p.ty = p.y + (Math.random() - 0.5) * 100;
+        // Disperse effect - bay tản ra nhẹ nhàng
+        p.tx = p.x + (Math.random() - 0.5) * 50;
+        p.ty = p.y + (Math.random() - 0.5) * 50;
+        p.vx *= 0.3;
+        p.vy *= 0.3;
         p.targetOpacity = 0;
       }
     });
@@ -246,8 +248,8 @@
         if (alpha > 50) {
           // Particles bay từ vị trí ngẫu nhiên vào
           var angle = Math.random() * Math.PI * 2;
-          var distance = Math.random() * 100 + 80;
-          var speed = Math.random() * 0.3 + 0.2;
+          var distance = Math.random() * 80 + 60;
+          var speed = Math.random() * 0.2 + 0.15;
           
           this.particles.push({
             x: x + Math.cos(angle) * distance,
@@ -330,8 +332,8 @@
 
         if (alpha > 128) {
           var angle = Math.random() * Math.PI * 2;
-          var distance = Math.random() * 100 + 80;
-          var speed = Math.random() * 0.3 + 0.2;
+          var distance = Math.random() * 80 + 60;
+          var speed = Math.random() * 0.2 + 0.15;
           
           this.particles.push({
             x: x + Math.cos(angle) * distance,
