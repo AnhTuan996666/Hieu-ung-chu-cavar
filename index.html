@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Particle Slider Demo</title>
+<link rel="stylesheet" href="particle-slider.css">
+</head>
+
+<body>
+
+<div style="max-height: 500px;">
+  <section id="particle-slider">
+      <div class="slides">
+        <div class="slide" data-text="Welcome to our"></div>
+        <div class="slide" data-text="Particle Slider"></div>
+        <div class="slide" data-text="Amazing Effects"></div>
+          <!-- Hoặc dùng ảnh: <div class="slide" data-src="image.jpg"></div> -->
+      </div>
+  </section>
+</div>
+
+<script src="particle-slider.js"></script>
+<script>
+    new ParticleSlider({
+        autoPlay: true,        // Tự động chuyển slide
+        autoPlayDelay: 10000,   // Thời gian delay (ms)
+        particleGap: 4,        // Khoảng cách giữa các particles
+        mouseForce: 30,        // Lực đẩy khi di chuột
+        color: '#ffffff',      // Màu particles
+        dotSize: 2,            // Kích thước particles
+        slideSpeed: 0.02,      // Tốc độ di chuyển particles (0.01 = chậm, 0.05 = nhanh)
+        effect: 'fade',        // Hiệu ứng chuyển slide: 'fade' hoặc 'disperse'
+        restless: false,        // Particles dao động nhẹ khi đứng yên (tạo cảm giác sống động)
+        showNavDots: false     // Hiển thị dots điều hướng (true/false)
+    });
+</script>
+
+</body>
+</html>

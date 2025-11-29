@@ -1,0 +1,111 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Full screen mode */
+body.fullscreen {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body.fullscreen #particle-slider {
+  height: 100vh;
+}
+
+#particle-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  background: #111;
+  /* max-height: 500px; /* Chiều cao mặc định */
+  /* overflow: hidden;  */
+}
+
+/* Full height mode */
+#particle-slider.full-height {
+  height: 100vh;
+}
+
+#particle-slider canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.slides {
+  display: none;
+}
+
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+}
+
+.particle-nav {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 10;
+}
+
+.nav-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.nav-dot:hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(1.2);
+}
+
+.nav-dot.active {
+  background: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .particle-nav {
+    bottom: 20px;
+    gap: 10px;
+  }
+  
+  .nav-dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .particle-nav {
+    bottom: 15px;
+    gap: 8px;
+  }
+  
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+  }
+}
